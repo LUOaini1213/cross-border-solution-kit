@@ -19,6 +19,8 @@ A direct-to-consumer lifestyle brand selling apparel, wireless earphones and bag
 
 Recommended options: annual quotation about USD 1,474,726 (logistics, VAS, insurance, permits); total landed cost including duties, taxes and inventory carrying about USD 3,300,003 a year.
 
+**How to read the days of the local-stock options:** P50, P90 and on-time for "Ocean bulk + local fulfilment" run from dispatch at a warehouse in the destination country and assume the item is always in stock. The replenishment move behind them (P90 32-39 days across the lanes) is not included and stock-outs are not modelled. All other options run from the origin.
+
 **Key findings**
 
 - Malaysia: low-value goods sold at up to RM500 carry 10% sales tax on the sale price, charged by the registered seller; bulk imports pay single-stage sales tax on CIF plus duty, a lower base.
@@ -43,7 +45,7 @@ Recommended options: annual quotation about USD 1,474,726 (logistics, VAS, insur
 
 ## 3. Options per lane
 
-Cost is landed cost per unit (quotation + duties and taxes + inventory carrying); P50/P90 are door-to-door days from 20,000 Monte Carlo draws; the risk score adds compliance flags, transit spread and hand-offs (0-100, lower is better).
+Cost is landed cost per unit (quotation + duties and taxes + inventory carrying); P50/P90 are door-to-door days (local-stock options: from the local warehouse, see section 1) from 20,000 Monte Carlo draws; the risk score adds compliance flags, transit spread and hand-offs (0-100, lower is better).
 
 ### C1 · Shenzhen to Klang Valley, Malaysia
 

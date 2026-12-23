@@ -175,7 +175,7 @@ statements:
     en: "Goods imported by air or post with a CIF value of S$400 or less (except liquor and tobacco) continue to receive GST import relief at the border."
     zh: "经空运或邮寄进口、CIF 价值不超过 400 新元的货物（酒类和烟草除外），在边境继续享受进口 GST 免征。"
     status: verified
-    sources: [iras_lvg_consumers]
+    sources: [iras_lvg_consumers, iras_lvg_etax]
     check: {method: html, source: iras_lvg_consumers, phrase: "The existing import GST relief remains unchanged"}
   # ============================ MALAYSIA ============================
   MY-AP-VEHICLES:

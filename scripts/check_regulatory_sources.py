@@ -2,8 +2,11 @@
 evidence phrase recorded with each statement. Network script (not used by the tests).
 
 Writes docs/regulatory_check_log.json; scripts/build_all.py renders it into docs/regulatory_check.md.
-Statements whose source cannot be read by a script (image-only gazette page, blocked sites, secondary-only
-evidence) are logged as `manual` and were re-read by hand; the note field says what was checked.
+Statements a script cannot check (image-only gazette page, blocked sites, secondary-only evidence, nothing official
+found) are logged as `manual`. Their notes were written by hand on MANUAL_REVIEW_DATE; a new run repeats the notes,
+it does not re-read those sources.
+
+Exit code 1 if a phrase is missing or a source could not be fetched. After a fetch error the committed log is kept.
 
     python -m pip install -r requirements-fetch.txt     # pymupdf for PDF text
     python scripts/check_regulatory_sources.py
@@ -30,6 +33,7 @@ from cbsk.io import load_yaml  # noqa: E402
 
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 INSECURE = {"my_lvg_guide"}          # the portal's TLS certificate had expired on the access date
+MANUAL_REVIEW_DATE = "2026-11-15"      # change only after reading the sources below again
 MANUAL_NOTES = {
     "TH-DUTY-1BAHT": "Re-rendered the Royal Gazette page image and re-read items 1-4 (revokes 191/2561; exemption for goods each priced <= 1 baht; price = customs value; in force 1 Jan 2026).",
     "MY-ACFTA-UPDATE": "ezHS ACFTA/RCEP tables still show 'being updated'; amendment product list not found on an official page.",
@@ -113,7 +117,7 @@ def main() -> int:
     statements = load_yaml(ROOT / "data" / "reference" / "regulatory_statements.yaml")["statements"]
     sources = load_yaml(ROOT / "data" / "reference" / "sources.yaml")["sources"]
     cache: dict[str, str] = {}
-    log = {"run_date": dt.date.today().isoformat(), "statements": {}}
+    log = {"run_date": dt.date.today().isoformat(), "manual_review_date": MANUAL_REVIEW_DATE, "statements": {}}
     for sid, st in sorted(statements.items()):
         chk = st["check"]
         method, src, phrase = chk["method"], chk.get("source", ""), chk.get("phrase", "")
@@ -128,7 +132,7 @@ def main() -> int:
             else:
                 entry["result"] = "manual"
                 entry["note"] = MANUAL_NOTES.get(sid, "")
-        except Exception as exc:  # network errors are logged, not hidden
+        except Exception as exc:  # reported below; the run fails
             entry["result"] = f"fetch error: {type(exc).__name__}: {exc}"[:200]
         log["statements"][sid] = entry
         print(f"{sid:24s} {entry['result']}", flush=True)
@@ -137,10 +141,13 @@ def main() -> int:
     log["manual"] = sum(r == "manual" for r in res)
     log["not_found"] = sum(r.startswith(("NOT FOUND", "differs")) for r in res)
     log["errors"] = sum(r.startswith("fetch error") for r in res)
+    print(f"found {log['found']}, manual {log['manual']}, not found {log['not_found']}, errors {log['errors']}")
+    if log["errors"]:
+        print("docs/regulatory_check_log.json left unchanged: some sources could not be fetched")
+        return 1
     (ROOT / "docs" / "regulatory_check_log.json").write_text(json.dumps(log, indent=2, ensure_ascii=False) + "\n",
                                                               encoding="utf-8", newline="\n")
-    print(f"found {log['found']}, manual {log['manual']}, not found {log['not_found']}, errors {log['errors']}")
-    return 0
+    return 1 if log["not_found"] else 0
 
 
 if __name__ == "__main__":

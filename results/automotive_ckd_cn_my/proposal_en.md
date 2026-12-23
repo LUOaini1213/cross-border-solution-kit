@@ -18,6 +18,7 @@ Recommended options: annual quotation about USD 1,083,184 (logistics, VAS, insur
 **Key findings**
 
 - On goods value, ACFTA cuts annual duty from about USD 8,007,000 (MFN) to about USD 684,000; RCEP's current rates for these lines are higher than ACFTA's, so Form E is the instrument of choice.
+- The customs HS Explorer marked its ACFTA and RCEP tables as being updated on the access date, and a reported 2026 ACFTA amendment was not verified (MY-ACFTA-UPDATE): confirm the rates before relying on this saving.
 - HARN (8544.30.1200) does not qualify for origin (RVC below 40% and no change of heading), so MFN applies; about USD 684,000 a year of duty depends on documenting more regional content.
 - Parts declared under 87.08 and similar headings need no MITI Approved Permit, but a set that amounts to an essentially complete vehicle could be classified as a CKD vehicle needing an AP; a classification ruling comes first.
 - The Malaysia-China block train via Thailand and Laos made a first run in 2024, but no current official timetable was found, so it is not offered.

@@ -6,6 +6,14 @@ checks, a Pareto comparison, a recommendation with written rationale, an Excel q
 and a bilingual (English / Simplified Chinese) proposal with an implementation plan and a monitoring sheet.
 Three fully worked industry templates form a small solution asset library.
 
+* **Result.** {{all.options}} options costed on {{all.lanes}} lanes; the recommended option meets the simulated on-time target on
+  {{all.met}} lanes and misses it on {{all.missed}}. On the car-parts kits, ACFTA origin cuts Malaysian duty from USD {{auto.duty_mfn}} to
+  USD {{auto.duty_chosen}} a year at the rates shown on 2026-11-15; {{auto.harness_share}} of that is the wiring harness,
+  whose regional value content is too low.
+* **Main limits.** Customers and volumes are fictional, freight rates are illustrative, and transit times are simulated, not
+  observed. Lanes C1-C4 and C6 ship from local stock, so their on-time share leaves out the ocean replenishment. The ACFTA
+  rates may have changed in 2026 (not verified). {{reg.not_verified}} of {{reg.total}} rule statements are not verified; Thai and Philippine duty rates are placeholders.
+
 > **What this is.** A personal portfolio project (November 2026), built with AI assistance: code, data
 > collection and write-up were drafted with an AI coding assistant and checked by running them. Customers are
 > fictional ("Customer A"). Freight and handling rates are **ILLUSTRATIVE** round numbers, anchored in scale
@@ -48,6 +56,10 @@ P90 and on-time probability come from {{automotive_ckd_cn_my.draws}} seeded Mont
 | C5 Singapore → Malaysia | {{consumer_ecom_sea.C5.option}} | {{consumer_ecom_sea.C5.cost}} / parcel | {{consumer_ecom_sea.C5.p90}} | {{consumer_ecom_sea.C5.ontime}} (5 d) | {{consumer_ecom_sea.C5.risk}} | {{consumer_ecom_sea.C5.status}} |
 | C6 Singapore → Indonesia | {{consumer_ecom_sea.C6.option}} | {{consumer_ecom_sea.C6.cost}} / parcel | {{consumer_ecom_sea.C6.p90}} | {{consumer_ecom_sea.C6.ontime}} (5 d) | {{consumer_ecom_sea.C6.risk}} | {{consumer_ecom_sea.C6.status}} |
 
+**Local stock is not door to door.** For "Ocean bulk + local fulfilment" (C1-C4, C6), P90 and on-time run from dispatch at a
+warehouse in the destination country and assume the item is always in stock. The replenishment move behind it (P90
+{{stock.p90_min}}-{{stock.p90_max}} days) is not in the table, and stock-outs are not modelled.
+
 "Below target" is reported, not hidden: B2 misses 95%-within-7-days because of the customs-hold tail
 (strategic-goods screening); the proposal shows that an 8-day plan meets it. C5 misses 90%-within-5-days.
 
@@ -55,7 +67,9 @@ P90 and on-time probability come from {{automotive_ckd_cn_my.draws}} seeded Mont
 
 * **Automotive (Malaysia).** Duty rates come from the Malaysian customs HS Explorer (PDK 2025 schedule) with
   ACFTA and RCEP columns. On goods value, ACFTA cuts annual duty from USD {{auto.duty_mfn}} (MFN) to
-  USD {{auto.duty_chosen}}; RCEP rates for these lines are higher than ACFTA. The wiring-harness line misses
+  USD {{auto.duty_chosen}}; RCEP rates for these lines are higher than ACFTA. The
+  Explorer marked its ACFTA and RCEP tables as being updated on the access date and a reported 2026 amendment was not
+  verified, so check the ACFTA rates again before use. The wiring-harness line misses
   the 40% regional-value rule and the RFQ records no change of tariff heading, so USD {{auto.duty_at_stake}}
   a year depends on the supplier documenting more regional content. Sales tax on
   components is set to nil under Schedule C (registered manufacturer), flagged as unverified eligibility.
@@ -80,8 +94,9 @@ P90 and on-time probability come from {{automotive_ckd_cn_my.draws}} seeded Mont
 
 {{reg.total}} regulatory or tax statements are kept in `data/reference/regulatory_statements.yaml`:
 {{reg.verified}} verified on official sources, {{reg.corrected}} corrected (the initial plan assumed otherwise), and
-{{reg.not_verified}} not verified (handled as labelled placeholders or caveats). Every statement was re-checked
-in a separate pass; see `docs/regulatory_check.md`. Corrections worth knowing:
+{{reg.not_verified}} not verified (handled as labelled placeholders or caveats). In a
+separate pass a script fetched the cited sources again and looked for one evidence phrase per statement. Statements it
+cannot check are marked `manual`, with a note on what was read by hand or left open; see `docs/regulatory_check.md`. Corrections worth knowing:
 
 * Singapore's ATA Carnet issuer is the **Singapore International Chamber of Commerce (SICC)**, per Singapore
   Customs, the ICC directory and SICC.
@@ -131,8 +146,11 @@ excel.py (live-formula workbook) · proposal.py (EN/ZH Markdown) · pdf.py (pand
   from great-circle distance, labelled assumptions elsewhere.
 * **Recommendation**: options that meet the on-time target and carry no blocking flag; among those on the Pareto
   front (cost per unit, P90 days, risk score), the lowest weighted score using the RFQ's priorities.
+  If no option meets the target: the highest on-time probability, where options within one percentage point count as
+  tied (simulation noise) and the cheapest of them is taken. B2 is decided this way: carnet and TIS have the same transit legs.
 * **Workbook**: every cost line is a live formula over the Assumptions sheet; a test recomputes the workbook with
-  an independent formula evaluator and compares every total with the Python totals.
+  an independent formula evaluator and compares every total with the Python totals. The file stores formulas without cached results: open it in Excel or
+  LibreOffice (editing enabled) to see the numbers; file previewers show empty cells.
 
 ## Reproduce
 
@@ -147,7 +165,8 @@ python -m venv .venv
 PDFs need pandoc (tested 3.8) and Playwright Chromium (`requirements-pdf.txt`); without them the build skips
 the PDF and says so. Network fetch scripts are separate and only refresh `data/public/`:
 `scripts/fetch_lpi.py`, `scripts/fetch_geo.py` (needs `requirements-fetch.txt`), `scripts/fetch_my_tariff.py`;
-`scripts/check_regulatory_sources.py` repeats the regulatory re-check.
+`scripts/check_regulatory_sources.py` repeats the regulatory re-check and exits 1 if a phrase is missing or a source
+cannot be fetched.
 
 ## Tests and mutation testing
 
@@ -192,5 +211,5 @@ values are quoted from public pages for scale only. Code: MIT (see `LICENSE`).
 时效模拟（P50/P90、准时率），并完成合规与风险检查（按 HS 编码的许可管制、ACFTA/RCEP 原产地方案、ATA 单证册适用性、第三方开票、
 查验风险）。在成本、P90 时效与风险三维帕累托前沿上给出推荐方案及中英文理由，输出含实时公式的 Excel 报价单与中英文方案书
 （含实施计划、RACI、KPI 与上线后监控表）。三个行业模板：中国至马来西亚汽车散件、半导体设备进出新加坡的临时运输、
-中国/新加坡至东南亚四国的跨境电商包裹。运价为示意值；法规表述均对照官方来源核查并单独复核，未能核实者明确标注“未核实”。
+中国/新加坡至东南亚四国的跨境电商包裹。运价为示意值；{{reg.total}} 条法规表述中 {{reg.not_verified}} 条未能核实，均已标注“未核实”；其余依据所引来源，并单独复核。
 不构成税务或法律意见。

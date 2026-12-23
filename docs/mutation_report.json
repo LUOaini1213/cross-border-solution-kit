@@ -1,11 +1,11 @@
 {
-  "run_date": "2026-11-15",
+  "run_date": "2026-12-23",
   "total": 32,
   "killed": 32,
   "killed_by_unit_tests": 32,
   "killed_by_golden_only": 0,
   "survived": 0,
-  "tests_collected": 102,
+  "tests_collected": 114,
   "mutants": [
     {
       "file": "cbsk/flows/common.py",
@@ -13,7 +13,7 @@
       "killed": true,
       "killed_by": "unit",
       "first_failure": "tests/test_costing.py::test_a1_fcl_container_count_by_hand",
-      "seconds": 44.8
+      "seconds": 7.0
     },
     {
       "file": "cbsk/flows/b2b.py",
@@ -21,7 +21,7 @@
       "killed": true,
       "killed_by": "unit",
       "first_failure": "tests/test_costing.py::test_a1_lcl_and_air_quantities_by_hand",
-      "seconds": 33.4
+      "seconds": 6.4
     },
     {
       "file": "cbsk/flows/b2b.py",
@@ -29,7 +29,7 @@
       "killed": true,
       "killed_by": "unit",
       "first_failure": "tests/test_costing.py::test_air_volumetric_weight_governs_light_bulky_kits",
-      "seconds": 36.9
+      "seconds": 6.6
     },
     {
       "file": "cbsk/flows/b2b.py",
@@ -37,7 +37,7 @@
       "killed": true,
       "killed_by": "unit",
       "first_failure": "tests/test_costing.py::test_a1_fcl_lines_by_hand",
-      "seconds": 36.0
+      "seconds": 5.1
     },
     {
       "file": "cbsk/flows/b2b.py",
@@ -45,7 +45,7 @@
       "killed": true,
       "killed_by": "unit",
       "first_failure": "tests/test_costing.py::test_a1_fcl_lines_by_hand",
-      "seconds": 28.3
+      "seconds": 7.2
     },
     {
       "file": "cbsk/flows/b2b.py",
@@ -53,7 +53,7 @@
       "killed": true,
       "killed_by": "unit",
       "first_failure": "tests/test_costing.py::test_sales_tax_without_schedule_c_by_hand",
-      "seconds": 28.0
+      "seconds": 7.6
     },
     {
       "file": "cbsk/flows/b2b.py",
@@ -61,7 +61,7 @@
       "killed": true,
       "killed_by": "unit",
       "first_failure": "tests/test_costing.py::test_a1_fcl_lines_by_hand",
-      "seconds": 26.2
+      "seconds": 6.9
     },
     {
       "file": "cbsk/flows/b2b.py",
@@ -69,7 +69,7 @@
       "killed": true,
       "killed_by": "unit",
       "first_failure": "tests/test_costing.py::test_a1_fcl_lines_by_hand",
-      "seconds": 28.1
+      "seconds": 6.5
     },
     {
       "file": "cbsk/duties.py",
@@ -77,7 +77,7 @@
       "killed": true,
       "killed_by": "unit",
       "first_failure": "tests/test_duties.py::test_my_import_line_cif_and_sales_tax_base",
-      "seconds": 12.7
+      "seconds": 8.3
     },
     {
       "file": "cbsk/duties.py",
@@ -85,7 +85,7 @@
       "killed": true,
       "killed_by": "unit",
       "first_failure": "tests/test_duties.py::test_malaysia_lvg_price_boundary",
-      "seconds": 15.2
+      "seconds": 10.0
     },
     {
       "file": "cbsk/duties.py",
@@ -93,7 +93,7 @@
       "killed": true,
       "killed_by": "unit",
       "first_failure": "tests/test_duties.py::test_malaysia_road_parcel_pays_duty_but_not_import_sales_tax",
-      "seconds": 35.6
+      "seconds": 9.8
     },
     {
       "file": "cbsk/duties.py",
@@ -101,7 +101,7 @@
       "killed": true,
       "killed_by": "unit",
       "first_failure": "tests/test_duties.py::test_indonesia_usd3_boundary",
-      "seconds": 32.7
+      "seconds": 10.5
     },
     {
       "file": "cbsk/duties.py",
@@ -109,7 +109,7 @@
       "killed": true,
       "killed_by": "unit",
       "first_failure": "tests/test_duties.py::test_indonesia_consignment_band_by_hand",
-      "seconds": 26.6
+      "seconds": 10.3
     },
     {
       "file": "cbsk/duties.py",
@@ -117,7 +117,7 @@
       "killed": true,
       "killed_by": "unit",
       "first_failure": "tests/test_compliance_schema.py::test_singapore_carnet_scope_in_template",
-      "seconds": 12.1
+      "seconds": 5.7
     },
     {
       "file": "cbsk/duties.py",
@@ -125,7 +125,7 @@
       "killed": true,
       "killed_by": "unit",
       "first_failure": "tests/test_duties.py::test_thailand_every_parcel_dutiable_since_2026",
-      "seconds": 18.9
+      "seconds": 11.1
     },
     {
       "file": "cbsk/duties.py",
@@ -133,7 +133,7 @@
       "killed": true,
       "killed_by": "unit",
       "first_failure": "tests/test_duties.py::test_philippines_deminimis_on_fob",
-      "seconds": 17.8
+      "seconds": 13.0
     },
     {
       "file": "cbsk/duties.py",
@@ -141,7 +141,7 @@
       "killed": true,
       "killed_by": "unit",
       "first_failure": "tests/test_duties.py::test_singapore_tis_security_and_repair_gst",
-      "seconds": 19.4
+      "seconds": 12.4
     },
     {
       "file": "cbsk/duties.py",
@@ -149,7 +149,7 @@
       "killed": true,
       "killed_by": "unit",
       "first_failure": "tests/test_costing.py::test_a1_fcl_lines_by_hand",
-      "seconds": 10.2
+      "seconds": 7.0
     },
     {
       "file": "cbsk/duties.py",
@@ -157,7 +157,7 @@
       "killed": true,
       "killed_by": "unit",
       "first_failure": "tests/test_duties.py::test_origin_not_met_leaves_mfn_only",
-      "seconds": 15.1
+      "seconds": 8.7
     },
     {
       "file": "data/reference/incoterms_2020.yaml",
@@ -165,7 +165,7 @@
       "killed": true,
       "killed_by": "unit",
       "first_failure": "tests/test_costing.py::test_a1_fcl_lines_by_hand",
-      "seconds": 11.4
+      "seconds": 6.7
     },
     {
       "file": "cbsk/pareto.py",
@@ -173,7 +173,7 @@
       "killed": true,
       "killed_by": "unit",
       "first_failure": "tests/test_incoterms_pareto.py::test_dominance_and_front",
-      "seconds": 25.7
+      "seconds": 17.9
     },
     {
       "file": "cbsk/pareto.py",
@@ -181,7 +181,7 @@
       "killed": true,
       "killed_by": "unit",
       "first_failure": "tests/test_incoterms_pareto.py::test_recommend_respects_target_and_blocks",
-      "seconds": 28.6
+      "seconds": 18.0
     },
     {
       "file": "cbsk/seeds.py",
@@ -189,7 +189,7 @@
       "killed": true,
       "killed_by": "unit",
       "first_failure": "tests/test_transit.py::test_seed_is_independent_of_python_hash_randomisation",
-      "seconds": 31.3
+      "seconds": 22.6
     },
     {
       "file": "cbsk/transit.py",
@@ -197,7 +197,7 @@
       "killed": true,
       "killed_by": "unit",
       "first_failure": "tests/test_transit.py::test_lognormal_quartile_fit_reproduces_quartiles",
-      "seconds": 33.6
+      "seconds": 18.5
     },
     {
       "file": "cbsk/transit.py",
@@ -205,7 +205,7 @@
       "killed": true,
       "killed_by": "unit",
       "first_failure": "tests/test_transit.py::test_on_time_counts_arrival_on_the_target_day",
-      "seconds": 33.5
+      "seconds": 19.2
     },
     {
       "file": "cbsk/legs.py",
@@ -213,7 +213,7 @@
       "killed": true,
       "killed_by": "unit",
       "first_failure": "tests/test_transit.py::test_transshipment_probability_from_lpi",
-      "seconds": 33.1
+      "seconds": 25.6
     },
     {
       "file": "cbsk/compliance.py",
@@ -221,7 +221,7 @@
       "killed": true,
       "killed_by": "unit",
       "first_failure": "tests/test_compliance_schema.py::test_ata_and_tis_into_singapore[repair_in_sg-MY-SG-False-True]",
-      "seconds": 9.3
+      "seconds": 3.7
     },
     {
       "file": "cbsk/compliance.py",
@@ -229,7 +229,7 @@
       "killed": true,
       "killed_by": "unit",
       "first_failure": "tests/test_costing.py::test_hold_flag_count_uses_only_hold_relevant_flags",
-      "seconds": 11.2
+      "seconds": 8.6
     },
     {
       "file": "cbsk/compliance.py",
@@ -237,7 +237,7 @@
       "killed": true,
       "killed_by": "unit",
       "first_failure": "tests/test_compliance_schema.py::test_risk_score_by_hand",
-      "seconds": 10.8
+      "seconds": 5.4
     },
     {
       "file": "cbsk/excel.py",
@@ -245,7 +245,7 @@
       "killed": true,
       "killed_by": "unit",
       "first_failure": "tests/test_excel.py::test_formula_totals_equal_python_totals[automotive_ckd_cn_my]",
-      "seconds": 19.3
+      "seconds": 13.3
     },
     {
       "file": "cbsk/flows/temporary.py",
@@ -253,7 +253,7 @@
       "killed": true,
       "killed_by": "unit",
       "first_failure": "tests/test_costing.py::test_repair_loop_gst_on_new_parts_by_hand",
-      "seconds": 13.5
+      "seconds": 7.5
     },
     {
       "file": "cbsk/flows/parcel.py",
@@ -261,7 +261,7 @@
       "killed": true,
       "killed_by": "unit",
       "first_failure": "tests/test_compliance_schema.py::test_singapore_carnet_scope_in_template",
-      "seconds": 12.1
+      "seconds": 6.2
     }
   ]
 }
