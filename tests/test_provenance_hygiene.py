@@ -111,7 +111,8 @@ def test_text_files_use_lf_line_endings():
 
 # The freight and handling rates are illustrative, so no real carrier or forwarder may stand next to them.
 CARRIERS_AND_FORWARDERS = [r"\bMaersk\b", r"\bMSC\b", r"\bCOSCO\b", r"\bOOCL\b", r"\bEvergreen\b", r"\bHapag", r"\bDHL\b",
-                           r"\bFedEx\b", r"\bUPS\b", r"\bKuehne", r"\bSchenker\b", r"\bDSV\b"]
+                           r"\bFedEx\b", r"\bUPS\b", r"\bKuehne", r"\bSchenker\b", r"\bDSV\b", r"\bCEVA\b",
+                           r"\bCMA CGM\b", r"\bNinja ?Van\b", r"\bKTMB\b"]
 
 
 def test_no_real_carrier_or_forwarder_is_named():
