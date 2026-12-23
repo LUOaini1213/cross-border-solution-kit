@@ -69,11 +69,15 @@ def _key_findings(res: dict, zh: bool) -> list[str]:
         if zh:
             out.append(f"按商品货值估算，适用 ACFTA 后年度关税由最惠国口径的约 {_usd(mfn, True)}降至约 {_usd(chosen, True)}；"
                        "RCEP 对这些税目的现行税率高于 ACFTA，因此优先使用 Form E。")
+            out.append("访问当日马来西亚海关 HS Explorer 标注 ACFTA 与 RCEP 税率表“正在更新”，另有报道称 2026 年 ACFTA 有修订，未经核实（MY-ACFTA-UPDATE）；"
+                       "采用上述节省金额前须重新确认税率。")
             for sku, hs, amt in lost:
                 out.append(f"{sku}（{hs}）原产地未达标（区域价值成分低于 40% 且不满足品目改变），按最惠国税率计税；补齐原产地证据后每年可争取约 {_usd(amt, True)}的关税减免。")
         else:
             out.append(f"On goods value, ACFTA cuts annual duty from about {_usd(mfn)} (MFN) to about {_usd(chosen)}; "
                        "RCEP's current rates for these lines are higher than ACFTA's, so Form E is the instrument of choice.")
+            out.append("The customs HS Explorer marked its ACFTA and RCEP tables as being updated on the access date, and a reported 2026 "
+                       "ACFTA amendment was not verified (MY-ACFTA-UPDATE): confirm the rates before relying on this saving.")
             for sku, hs, amt in lost:
                 out.append(f"{sku} ({hs}) does not qualify for origin (RVC below 40% and no change of heading), so MFN applies; "
                            f"about {_usd(amt)} a year of duty depends on documenting more regional content.")
@@ -218,10 +222,12 @@ def render(res: dict, lang: str, statements: dict, sources: dict) -> str:
     L.append("## 3. 各线路方案比选" if zh else "## 3. Options per lane")
     L.append("")
     if zh:
-        L.append("成本为每单位落地成本（物流报价 + 关税及税费 + 库存资金占用）；P50/P90 为 2 万次蒙特卡洛模拟的门到门天数；风险评分为合规标记、时效离散度与交接次数的加权（0–100，越低越好）。")
+        L.append("成本为每单位落地成本（物流报价 + 关税及税费 + 库存资金占用）；P50/P90 为 2 万次蒙特卡洛模拟的门到门天数" + ("（备货方案从当地仓库起算，见第 1 节）" if stock else "")
+                 + "；风险评分为合规标记、时效离散度与交接次数的加权（0–100，越低越好）。")
     else:
-        L.append("Cost is landed cost per unit (quotation + duties and taxes + inventory carrying); P50/P90 are door-to-door days from "
-                 "20,000 Monte Carlo draws; the risk score adds compliance flags, transit spread and hand-offs (0-100, lower is better).")
+        L.append("Cost is landed cost per unit (quotation + duties and taxes + inventory carrying); P50/P90 are door-to-door days"
+                 + (" (local-stock options: from the local warehouse, see section 1)" if stock else "")
+                 + " from 20,000 Monte Carlo draws; the risk score adds compliance flags, transit spread and hand-offs (0-100, lower is better).")
     L.append("")
     for ln in res["lanes"]:
         L.append(f"### {ln['id']} · {ln['name_zh'] if zh else ln['name_en']}")

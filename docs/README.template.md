@@ -8,10 +8,11 @@ Three fully worked industry templates form a small solution asset library.
 
 * **Result.** {{all.options}} options costed on {{all.lanes}} lanes; the recommended option meets the simulated on-time target on
   {{all.met}} lanes and misses it on {{all.missed}}. On the car-parts kits, ACFTA origin cuts Malaysian duty from USD {{auto.duty_mfn}} to
-  USD {{auto.duty_chosen}} a year. The wiring harness accounts for USD {{auto.duty_at_stake}} of what remains, because its
-  regional value content is too low.
+  USD {{auto.duty_chosen}} a year at the rates shown on 2026-11-15; {{auto.harness_share}} of that is the wiring harness,
+  whose regional value content is too low.
 * **Main limits.** Customers and volumes are fictional, freight rates are illustrative, and transit times are simulated, not
-  observed. {{reg.not_verified}} of {{reg.total}} rule statements are not verified; Thai and Philippine duty rates are placeholders.
+  observed. Lanes C1-C4 and C6 ship from local stock, so their on-time share leaves out the ocean replenishment. The ACFTA
+  rates may have changed in 2026 (not verified). {{reg.not_verified}} of {{reg.total}} rule statements are not verified; Thai and Philippine duty rates are placeholders.
 
 > **What this is.** A personal portfolio project (November 2026), built with AI assistance: code, data
 > collection and write-up were drafted with an AI coding assistant and checked by running them. Customers are
@@ -210,5 +211,5 @@ values are quoted from public pages for scale only. Code: MIT (see `LICENSE`).
 时效模拟（P50/P90、准时率），并完成合规与风险检查（按 HS 编码的许可管制、ACFTA/RCEP 原产地方案、ATA 单证册适用性、第三方开票、
 查验风险）。在成本、P90 时效与风险三维帕累托前沿上给出推荐方案及中英文理由，输出含实时公式的 Excel 报价单与中英文方案书
 （含实施计划、RACI、KPI 与上线后监控表）。三个行业模板：中国至马来西亚汽车散件、半导体设备进出新加坡的临时运输、
-中国/新加坡至东南亚四国的跨境电商包裹。运价为示意值；法规表述均对照官方来源核查并单独复核，未能核实者明确标注“未核实”。
+中国/新加坡至东南亚四国的跨境电商包裹。运价为示意值；{{reg.total}} 条法规表述中 {{reg.not_verified}} 条未能核实，均已标注“未核实”；其余依据所引来源，并单独复核。
 不构成税务或法律意见。

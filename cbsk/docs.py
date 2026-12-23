@@ -58,6 +58,7 @@ def readme_values(results: dict[str, dict], statements: dict, mutation: dict | N
         v["auto.duty_chosen"] = f"{sum(r['chosen']['rate'] * r['annual_goods_value'] for r in rows):,.0f}"
         lost = [r for r in rows if r["chosen"]["scheme"] == "MFN" and r["saving_if_qualified"] > 0]
         v["auto.duty_at_stake"] = f"{sum(r['saving_if_qualified'] for r in lost):,.0f}"
+        v["auto.harness_share"] = "all" if v["auto.duty_at_stake"] == v["auto.duty_chosen"] else f"USD {v['auto.duty_at_stake']}"
     labels: dict[str, set] = {}
     for res in results.values():
         for a in res["assumptions"]:
@@ -148,8 +149,8 @@ def provenance_md(results: dict[str, dict], sources: dict) -> str:
 def regulatory_md(statements: dict, sources: dict, log: dict | None) -> str:
     L = ["# Regulatory check log", "",
          "Regulatory mistakes are the main risk in this project, so every regulatory or tax statement the kit relies on is kept in "
-         "`data/reference/regulatory_statements.yaml` with its sources and status, and was checked twice:", "",
-         "1. **Research pass (2026-11-15).** Each statement was written from the official page or legal text (government, statutory "
+         "`data/reference/regulatory_statements.yaml` with its sources and status. There were two passes; statements marked `not_verified` could not be confirmed in either:", "",
+         "1. **Research pass (2026-11-15).** Each verified or corrected statement was written from the official page or legal text (government, statutory "
          "body or treaty secretariat), saved locally and read in full; secondary sources were only used to find the official one.",
          "2. **Separate re-check pass.** `scripts/check_regulatory_sources.py` fetched every cited source again and searched for the "
          "evidence phrase recorded with the statement; statements it cannot check (an image-only gazette page, blocked "

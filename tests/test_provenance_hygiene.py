@@ -6,6 +6,7 @@ import json
 import re
 import subprocess
 
+import openpyxl
 import pytest
 
 from cbsk import docs, pipeline
@@ -173,6 +174,19 @@ def test_local_stock_days_are_explained_where_they_are_shown():
     assert f"(P90 {span}) is not in the table" in readme
     assert f"(P90 {span} across the lanes) is not included" in en
     assert f"{min(p90):.0f}–{max(p90):.0f} 天），未模拟缺货" in zh
+    assert "door-to-door days (local-stock options: from the local warehouse, see section 1)" in en
+    assert "门到门天数（备货方案从当地仓库起算" in zh
+    summary = openpyxl.load_workbook(RESULTS / "consumer_ecom_sea" / "quotation.xlsx")["Summary"]
+    assert f"Replenishment (P90 {span}) is not included" in str(summary["A5"].value)
+
+
+def test_acfta_saving_is_never_shown_without_its_caveat():
+    en = (RESULTS / "automotive_ckd_cn_my" / "proposal_en.md").read_text(encoding="utf-8")
+    zh = (RESULTS / "automotive_ckd_cn_my" / "proposal_zh.md").read_text(encoding="utf-8")
+    first_screen = (ROOT / "README.md").read_text(encoding="utf-8").split("## The three templates")[0]
+    assert "ACFTA cuts annual duty" in en and "confirm the rates before relying on this saving" in en
+    assert "适用 ACFTA 后年度关税" in zh and "须重新确认税率" in zh
+    assert "ACFTA origin cuts" in first_screen and "may have changed in 2026 (not verified)" in " ".join(first_screen.split())
 
 
 def test_licence_and_customers():

@@ -1,8 +1,8 @@
 # Regulatory check log
 
-Regulatory mistakes are the main risk in this project, so every regulatory or tax statement the kit relies on is kept in `data/reference/regulatory_statements.yaml` with its sources and status, and was checked twice:
+Regulatory mistakes are the main risk in this project, so every regulatory or tax statement the kit relies on is kept in `data/reference/regulatory_statements.yaml` with its sources and status. There were two passes; statements marked `not_verified` could not be confirmed in either:
 
-1. **Research pass (2026-11-15).** Each statement was written from the official page or legal text (government, statutory body or treaty secretariat), saved locally and read in full; secondary sources were only used to find the official one.
+1. **Research pass (2026-11-15).** Each verified or corrected statement was written from the official page or legal text (government, statutory body or treaty secretariat), saved locally and read in full; secondary sources were only used to find the official one.
 2. **Separate re-check pass.** `scripts/check_regulatory_sources.py` fetched every cited source again and searched for the evidence phrase recorded with the statement; statements it cannot check (an image-only gazette page, blocked sites, secondary-only evidence, nothing official found) are marked `manual`; the `note` in `regulatory_check_log.json` says what was read by hand or left open. A found phrase supports the core of a statement, not every clause in it.
 
 Re-check run: 2026-11-15; phrases found 51, manual 13 (hand notes of 2026-11-15), not found 0, fetch errors 0.

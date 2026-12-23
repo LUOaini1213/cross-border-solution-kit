@@ -45,7 +45,7 @@ Recommended options: annual quotation about USD 1,474,726 (logistics, VAS, insur
 
 ## 3. Options per lane
 
-Cost is landed cost per unit (quotation + duties and taxes + inventory carrying); P50/P90 are door-to-door days from 20,000 Monte Carlo draws; the risk score adds compliance flags, transit spread and hand-offs (0-100, lower is better).
+Cost is landed cost per unit (quotation + duties and taxes + inventory carrying); P50/P90 are door-to-door days (local-stock options: from the local warehouse, see section 1) from 20,000 Monte Carlo draws; the risk score adds compliance flags, transit spread and hand-offs (0-100, lower is better).
 
 ### C1 · Shenzhen to Klang Valley, Malaysia
 

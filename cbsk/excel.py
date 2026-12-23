@@ -132,6 +132,11 @@ def write_workbook(results: dict, calcs: dict[str, Calc], ratebook: RateBook, pa
     summ["A4"] = ("Portfolio example: fictional customer, ILLUSTRATIVE freight and handling rates (not a tariff), duty/tax rates "
                   "labelled REAL only where checked on an official source. See the Assumptions sheet. Not tax or legal advice.")
     summ["A4"].alignment = Alignment(wrap_text=True)
+    repl = [o["quantities"]["replenishment_p90_days"] for ln in results["lanes"] for o in ln["options"]
+            if "replenishment_p90_days" in o["quantities"]]
+    if repl:
+        summ["A5"] = ("Local-stock options (Ocean bulk + local fulfilment): P50, P90 and on-time run from dispatch at a warehouse in the "
+                      f"destination country, always in stock. Replenishment (P90 {min(repl):.0f}-{max(repl):.0f} days) is not included.")
     header = ["Lane", "Recommended option", "Quote (annual)", "Duties", "Taxes", "Carrying (economic)", "Landed (annual)",
               "Units / year", "Landed per unit", "P50 days", "P90 days", "On-time prob.", "Risk (0-100)", "Status"]
     summ.append([])
