@@ -93,6 +93,19 @@ def test_recommend_when_no_option_meets_target():
     assert rec["status"] == "target_not_met" and rec["chosen"] == "b"
 
 
+@pytest.mark.parametrize("p_cheap, p_dear", [(0.9492, 0.9446), (0.9446, 0.9492), (0.94, 0.95)])
+def test_simulation_noise_does_not_decide_when_no_option_meets_target(p_cheap, p_dear):
+    """Two instruments with the same transit legs differ only by random draws; the cheaper one must win either way."""
+    opts = [_opt("dear", 7183.0, 5.33, 57, p_dear), _opt("cheap", 7132.0, 5.31, 47, p_cheap)]
+    rec = pareto.recommend(opts, {"cost": 0.35, "time": 0.35, "risk": 0.3}, 0.96)
+    assert rec["status"] == "target_not_met" and rec["chosen"] == "cheap"
+
+
+def test_a_real_on_time_gap_still_decides_when_no_option_meets_target():
+    opts = [_opt("cheap", 1.0, 9, 10, 0.60), _opt("dear", 2.0, 9, 10, 0.62)]
+    assert pareto.recommend(opts, {"cost": 1.0, "time": 0.0, "risk": 0.0}, 0.9)["chosen"] == "dear"
+
+
 def test_template_recommendations_are_on_the_front_or_justified(runs):
     for name, (res, _) in runs.items():
         for lane in res["lanes"]:

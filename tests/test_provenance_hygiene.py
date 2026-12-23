@@ -1,6 +1,7 @@
 """Provenance completeness, regulatory-statement integrity, README rendering and repository hygiene."""
 from __future__ import annotations
 
+import importlib.util
 import json
 import re
 import subprocess
@@ -122,6 +123,56 @@ def test_no_employer_customer_or_carrier_names():
             if re.search(pat, text):
                 hits.append((str(p.relative_to(ROOT)), pat))
     assert hits == []
+
+
+LOCAL_PATH = re.compile(r"(?<![A-Za-z])[A-Za-z]:[\\/]+(?![\\/])[A-Za-z_]|(?<![\w.])/(?:[a-z]/Users|mnt/[a-z]|home|Users)/", re.IGNORECASE)
+
+
+def test_local_path_pattern():
+    for bad in (r"D:\\ProgramData\\x", r"C:\Users\x", "C:/Users/x", "/c/Users/x", "/home/x/y", "/mnt/d/x"):
+        assert LOCAL_PATH.search(bad), bad
+    for good in ("https://example.org/home/a", "file: a", "3:4", "ratio D: x"):
+        assert not LOCAL_PATH.search(good), good
+
+
+def test_no_local_machine_paths():
+    hits = [(str(p.relative_to(ROOT)), m.group(0)) for p in _tracked_text_files()
+            if p.exists() and p.name != "test_provenance_hygiene.py"
+            for m in [LOCAL_PATH.search(p.read_text(encoding="utf-8", errors="replace"))] if m]
+    assert hits == []
+
+
+def _load_recheck_script():
+    spec = importlib.util.spec_from_file_location("recheck", ROOT / "scripts" / "check_regulatory_sources.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_recheck_script_fails_without_touching_the_log_when_sources_are_unreachable(monkeypatch):
+    mod = _load_recheck_script()
+
+    def offline(*_):
+        raise OSError("offline")
+    monkeypatch.setattr(mod, "fetch", offline)
+    monkeypatch.setattr(mod, "check_ezhs", offline)
+    log = DOCS / "regulatory_check_log.json"
+    before = log.read_bytes()
+    assert mod.main() == 1
+    assert log.read_bytes() == before
+
+
+def test_local_stock_days_are_explained_where_they_are_shown():
+    res = _committed()["consumer_ecom_sea"]
+    p90 = [o["quantities"]["replenishment_p90_days"] for ln in res["lanes"] for o in ln["options"]
+           if o["mode"] == "ocean_bulk_local"]
+    span = f"{min(p90):.0f}-{max(p90):.0f} days"
+    readme = " ".join((ROOT / "README.md").read_text(encoding="utf-8").split())
+    en = (RESULTS / "consumer_ecom_sea" / "proposal_en.md").read_text(encoding="utf-8")
+    zh = (RESULTS / "consumer_ecom_sea" / "proposal_zh.md").read_text(encoding="utf-8")
+    assert f"(P90 {span}) is not in the table" in readme
+    assert f"(P90 {span} across the lanes) is not included" in en
+    assert f"{min(p90):.0f}–{max(p90):.0f} 天），未模拟缺货" in zh
 
 
 def test_licence_and_customers():

@@ -1,5 +1,6 @@
 {
   "run_date": "2026-11-15",
+  "manual_review_date": "2026-11-15",
   "statements": {
     "FTA-ACFTA-3PI": {
       "method": "pdf",

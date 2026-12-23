@@ -1,6 +1,6 @@
 # Mutation report
 
-Run 2026-11-15: **32/32 mutants killed** (32 by the unit tests, 0 only by the golden regression test, 0 survived). 102 tests collected.
+Run 2026-12-23: **32/32 mutants killed** (32 by the unit tests, 0 only by the golden regression test, 0 survived). 113 tests collected.
 
 Each mutant changes one snippet of core logic in a copy of the repository; the unit tests run first (`pytest -m "not golden" -x`), and the golden comparison with the committed results only if they all pass.
 

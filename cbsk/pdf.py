@@ -9,11 +9,10 @@ import tempfile
 from pathlib import Path
 
 CSS = Path(__file__).resolve().parent / "assets" / "proposal.css"
-PANDOC_FALLBACK = r"D:\ProgramData\anaconda3\Library\bin\pandoc.exe"
 
 
 def find_pandoc() -> str | None:
-    for cand in (os.environ.get("PANDOC"), shutil.which("pandoc"), PANDOC_FALLBACK):
+    for cand in (os.environ.get("PANDOC"), shutil.which("pandoc")):
         if cand and Path(cand).exists():
             return cand
     return None

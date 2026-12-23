@@ -120,6 +120,21 @@ def _key_findings(res: dict, zh: bool) -> list[str]:
     return out
 
 
+def _local_stock_note(res: dict, zh: bool) -> str:
+    """Days of a local-stock option start at a local warehouse; say so next to the results."""
+    p90 = [o["quantities"]["replenishment_p90_days"] for ln in res["lanes"] for o in ln["options"]
+           if "replenishment_p90_days" in o["quantities"]]
+    if not p90:
+        return ""
+    if zh:
+        return (f"**备货方案的时效口径：**“海运备货 + 本地履约”的 P50/P90 和准时率从目的国仓库下单出库起算，并假设始终有货；"
+                f"不含补货在途时间（各线路 P90 为 {min(p90):.0f}–{max(p90):.0f} 天），未模拟缺货。其他方案从起运地起算。")
+    return ("**How to read the days of the local-stock options:** P50, P90 and on-time for \"Ocean bulk + local fulfilment\" run from "
+            "dispatch at a warehouse in the destination country and assume the item is always in stock. The replenishment "
+            f"move behind them (P90 {min(p90):.0f}-{max(p90):.0f} days across the lanes) is not included and stock-outs are not modelled. "
+            "All other options run from the origin.")
+
+
 def render(res: dict, lang: str, statements: dict, sources: dict) -> str:
     zh = lang == "zh"
     rfq = res["rfq"]
@@ -167,6 +182,10 @@ def render(res: dict, lang: str, statements: dict, sources: dict) -> str:
         L.append(f"Recommended options: annual quotation about {_usd(tq)} (logistics, VAS, insurance, permits); total landed cost "
                  f"including duties, taxes and inventory carrying about {_usd(tl)} a year.")
     L.append("")
+    stock = _local_stock_note(res, zh)
+    if stock:
+        L.append(stock)
+        L.append("")
     L.append("**主要结论**" if zh else "**Key findings**")
     L.append("")
     for k in _key_findings(res, zh):

@@ -42,6 +42,15 @@ def readme_values(results: dict[str, dict], statements: dict, mutation: dict | N
         v[f"{name}.options"] = str(sum(len(ln["options"]) for ln in res["lanes"]))
         v[f"{name}.excluded"] = str(sum(len(ln["excluded"]) for ln in res["lanes"]))
         v[f"{name}.draws"] = f"{res['monte_carlo_draws']:,}"
+    summaries = [s for res in results.values() for s in res["summary"]]
+    v["all.lanes"] = str(len(summaries))
+    v["all.options"] = str(sum(len(ln["options"]) for res in results.values() for ln in res["lanes"]))
+    v["all.met"] = str(sum(s["status"] == "meets_target" for s in summaries))
+    v["all.missed"] = " and ".join(s["lane"] for s in summaries if s["status"] != "meets_target")
+    repl = [o["quantities"]["replenishment_p90_days"] for res in results.values() for ln in res["lanes"] for o in ln["options"]
+            if "replenishment_p90_days" in o["quantities"]]
+    if repl:
+        v["stock.p90_min"], v["stock.p90_max"] = f"{min(repl):.0f}", f"{max(repl):.0f}"
     auto = results.get("automotive_ckd_cn_my")
     if auto:
         rows = [r for ln in auto["lanes"] for r in ln["extra"]["fta"]]
@@ -143,10 +152,12 @@ def regulatory_md(statements: dict, sources: dict, log: dict | None) -> str:
          "1. **Research pass (2026-11-15).** Each statement was written from the official page or legal text (government, statutory "
          "body or treaty secretariat), saved locally and read in full; secondary sources were only used to find the official one.",
          "2. **Separate re-check pass.** `scripts/check_regulatory_sources.py` fetched every cited source again and searched for the "
-         "evidence phrase recorded with the statement; sources that cannot be read by a script (an image-only gazette page, blocked "
-         "sites, secondary-only evidence) were re-read by hand and are marked `manual`. The result per statement is below.", ""]
+         "evidence phrase recorded with the statement; statements it cannot check (an image-only gazette page, blocked "
+         "sites, secondary-only evidence, nothing official found) are marked `manual`; the `note` in `regulatory_check_log.json` says what "
+         "was read by hand or left open. A found phrase supports the core of a statement, not every clause in it.", ""]
     if log:
-        L.append(f"Re-check run: {log.get('run_date', '?')}; phrases found {log.get('found', 0)}, manual {log.get('manual', 0)}, "
+        L.append(f"Re-check run: {log.get('run_date', '?')}; phrases found {log.get('found', 0)}, manual {log.get('manual', 0)} "
+                 f"(hand notes of {log.get('manual_review_date', '?')}), "
                  f"not found {log.get('not_found', 0)}, fetch errors {log.get('errors', 0)}.")
         L.append("")
     L += ["## Corrections to the initial plan", "",
