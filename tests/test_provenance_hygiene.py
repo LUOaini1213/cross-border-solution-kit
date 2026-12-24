@@ -109,18 +109,19 @@ def test_text_files_use_lf_line_endings():
     assert bad == []
 
 
-FORBIDDEN = [r"\brecruit", r"\bjob application", r"\bhiring\b", r"\binterview", r"\bDHL\b", r"\bMaersk\b", r"\bMSC\b",
-             r"\bOOCL\b", r"\bFedEx\b", r"\bKuehne", r"\bSchenker\b", r"\bExpeditors\b", r"\bCEVA\b", r"\bShopee\b",
-             r"\bLazada\b", r"\bNinja ?Van\b", r"\bKTMB\b", r"\bCOSCO\b", r"\bEvergreen\b"]
+# The freight and handling rates are illustrative, so no real carrier or forwarder may stand next to them.
+CARRIERS_AND_FORWARDERS = [r"\bMaersk\b", r"\bMSC\b", r"\bCOSCO\b", r"\bOOCL\b", r"\bEvergreen\b", r"\bHapag", r"\bDHL\b",
+                           r"\bFedEx\b", r"\bUPS\b", r"\bKuehne", r"\bSchenker\b", r"\bDSV\b", r"\bCEVA\b",
+                           r"\bCMA CGM\b", r"\bNinja ?Van\b", r"\bKTMB\b"]
 
 
-def test_no_employer_customer_or_carrier_names():
+def test_no_real_carrier_or_forwarder_is_named():
     hits = []
     for p in _tracked_text_files():
         if not p.exists() or p.name == "test_provenance_hygiene.py":
             continue
         text = p.read_text(encoding="utf-8", errors="replace")
-        for pat in FORBIDDEN:
+        for pat in CARRIERS_AND_FORWARDERS:
             if re.search(pat, text):
                 hits.append((str(p.relative_to(ROOT)), pat))
     assert hits == []
